@@ -4,7 +4,7 @@
 > 팀원과 팀원이 쓰는 AI가 함께 읽는 것을 전제로 작성했습니다.
 > AI 에이전트는 [7. AI 에이전트용 에셋 데이터](#7-ai-에이전트용-에셋-데이터)의 JSON을 기준 데이터로 사용하세요.
 
-- 마지막 업데이트: 2026-11-20 (괴물 3종 크라켄 수준 업그레이드: 뱀장어 v3·기간투라 v4·등각류 v4 · 거대 등각류 갈색 재도색 · 괴물 4종 수색·피격 애니메이션 추가 · 다이버 애니메이션 v3: 9개 수정 + 도망·피격·사망·숨기 6개 추가 · 거대 등각류 v3 재제작(실물 충실) · 맵 소품: 테트라포드 단독·방파제·해저 동굴·난파선·고래 뼈대·브라인 호수 신규 — 썩은 고래 사체는 뼈대로 교체, 흰색 Mk2 전용 선실 3종 + 사물함 문·전원 레버. Mk3 "만타"는 삭제 — 파일은 `Source/_backup_2026-11-18_mk3_removed/`)
+- 마지막 업데이트: 2026-11-28 (다이버 v4: 수평 떠 있기·방향 전환 TurnL/R·헤엄 중 방향 전환 SwimTurn/SwimFastTurn·바닥 줍기, 몬스터 동작 언리얼 진단) · 이전: 2026-11-20 (괴물 3종 크라켄 수준 업그레이드: 뱀장어 v3·기간투라 v4·등각류 v4 · 거대 등각류 갈색 재도색 · 괴물 4종 수색·피격 애니메이션 추가 · 다이버 애니메이션 v3: 9개 수정 + 도망·피격·사망·숨기 6개 추가 · 거대 등각류 v3 재제작(실물 충실) · 맵 소품: 테트라포드 단독·방파제·해저 동굴·난파선·고래 뼈대·브라인 호수 신규 — 썩은 고래 사체는 뼈대로 교체, 흰색 Mk2 전용 선실 3종 + 사물함 문·전원 레버. Mk3 "만타"는 삭제 — 파일은 `Source/_backup_2026-11-18_mk3_removed/`)
 - 이전: 2026-11-16 (안팎 모두 새 설계한 잠수함 Mk3 "만타" 3종 + 전용 선실·부품, 새 디자인 잠수함 Mk2 3종, 기존 잠수함 전체 녹슨 버전, 돔 유리 조각 6개 수집 방식, 추가 부품·맵 소품 6종, 잠수함 망가진/수리된 버전, 수리 부품 4종·수리 지점 총 8곳, 선실 디테일, 다이버 애니메이션 v2)
 - 이전: 2026-11-09 (뱀장어 v2, 기간투라 v3 괴물화 버전으로 새로 제작. 뼈대·애니메이션은 그대로)
 - 제작 도구: Blender 5.2.3 LTS (Claude + Blender MCP로 제작)
@@ -426,8 +426,51 @@ FBX에 텍스처 경로가 들어 있어 임포트할 때 자동으로 연결될
 
   - **수리 Montage 구성**: 슬롯에 `Start → LoopA → LoopB → LoopC → End` 5개를 이어 놓고 각각 섹션으로 지정합니다. 세 Loop는 **같은 자세(WORK)로 시작하고 끝나므로** 어떤 순서로 이어도 튀지 않습니다. 진행 바가 차는 동안 `Montage Set Next Section`으로 `A → A → B → A → C …`처럼 무작위로 이어 붙이고(같은 Loop 연속 2번 이하), 수리가 끝나거나 취소되면 `End`로 넘기세요.
   - **위치 맞추기 (v3)**: 수리·설치 손 위치는 캐릭터 원점(발바닥 중앙, -Y가 앞) 기준으로 **패널 면이 약 48~50cm 앞**, 렌치 볼트 높이 약 122cm, 왼손 잡는 곳 약 (X +24, 높이 134cm), 부품 끼우는 슬롯 높이 약 124cm입니다. `SOCKET_Repair_*` 앞 약 50cm에 오도록 **Motion Warping**으로 맞추고, 수리 지점마다 높이 차이는 캐릭터 높이(Z) 이동이나 **Two Bone IK**로 보정하세요.
-  - **줍기 위치 (v3)**: 부품(손목 기준)이 원점에서 앞 약 84cm, 높이 약 64cm에 있을 때 손이 정확히 닿습니다(머리 쪽으로 기울어짐). 다르면 Motion Warping으로 캐릭터를 옮기세요.
+  - **줍기 위치 (v3)**: 부품(손목 기준)이 원점에서 앞 약 84cm, 높이 약 64cm에 있을 때 손이 정확히 닿습니다(머리 쪽으로 기울어짐). 다르면 Motion Warping으로 캐릭터를 옮기세요. → **v4(2026-11-28)부터는 부품이 앞 약 70cm, 바닥(모델 원점 위 약 16cm)에 놓여 있을 때 손이 닿습니다.**
 
+- **⚠️ 이 저장소의 `SK_Diver.fbx` = 집 PC 버전 (2026-11-28, 애니메이션 v3 + v4 수정)**: 위 표의 수영 v4/v4.2·`DV_Idle_Vertical`·`DV_Idle_Stand`·텍스처 포함 FBX는 **학교 PC 작업**이며 아직 이 저장소에 올라오지 않았습니다(README.md "남은 일" 참고). 지금 저장소의 FBX에 들어 있는 동작은 v3의 15개 + 아래 v4 변경·추가분(총 21개)입니다. 학교 작업을 받으면 두 버전을 합쳐야 합니다(수영 3종은 학교 v4, `DV_SwimIdle`·`DV_Pickup`·`DV_TurnL/R`은 아래 기준으로 비교 후 결정).
+  - **v4 (2026-11-28, `Source/_tools/build_diver_anims_v4.py`, 실행 `dev/run_diver_anims.py`)** — 팀 게임 피드백 3가지 반영:
+
+| 애니메이션 | 길이 | 바뀐 점 | 게임 쪽 |
+|---|---|---|---|
+| `DV_SwimIdle` (v4) | 144f 반복 (6초) | v3는 몸이 약 50°만 숙여져 탑뷰 카메라에서 **서 있는 것처럼** 보였음 → `DV_Swim`과 같은 **수평 자세**(골반 84°)에서 개구리 트림(무릎 굽혀 오리발 뒤·위), 가슴 아래 손 젓기, 호흡 부력, 좌우 둘러보기, 한쪽 오리발 보정 | 지금 코드(`IdleClip = DV_SwimIdle`) 그대로 다시 임포트만 하면 적용 |
+| `DV_TurnL` / `DV_TurnR` (신규) | 20f (반복 아님) | 방향 전환: 고개가 먼저 돌고 → 몸통이 그쪽으로 휘고 → 바깥쪽 오리발이 한 번 휘저음 → 수평 자세로 복귀 | **코드 수정 필요** (아래 "방향 전환 적용") |
+| `DV_SwimTurnL` / `DV_SwimTurnR` (신규) | 56f 반복 (`DV_Swim`과 같은 박자) | **헤엄치면서 방향 전환**: 개구리차기를 계속하며 고개가 먼저 돌고, 몸통이 그쪽으로 휘고 선회하듯 기울어짐, 바깥쪽 다리를 더 넓게 참 | 이동 중 크게 꺾을 때 `Swim` 대신 재생. 박자가 같아 **같은 프레임 위치에서 바꿔도 튀지 않음** |
+| `DV_SwimFastTurnL` / `DV_SwimFastTurnR` (신규) | 28f 반복 (`DV_SwimFast`와 같은 박자) | **빠르게 헤엄치며 방향 전환**: 플러터킥을 계속하며 몸이 휘고 기울어짐, 바깥쪽 다리를 약 30% 크게 참 | 스프린트 중 크게 꺾을 때 `SwimFast` 대신 재생 |
+| `DV_Pickup` (v4) | 72f, `GrabItem` 34f | v3는 몸이 거의 거꾸로 서며 손이 물속 중간(발 원점 위 59cm)에서 멈춰 **땅속에서 끌어올리는 것처럼** 보였음 → 시선 → 바닥 쪽으로 한 번 차며 몸을 낮춤(머리 쪽은 약 35°만 숙임) → 손이 **바닥 높이**까지 뻗어 잡기 → 가슴 앞 확인 → 주머니 → 수평 복귀. 측정: 몸 최저점 21.7cm, 손 24.6cm (게임 바닥 = 모델 원점 위 약 16cm) | 현재 팀 코드는 줍기 동작을 **재생하지 않음**. 쓰려면 부품 회수(E) 때 `PlayAnimation(PickupClip,false)` |
+
+  - **바닥 높이 기준**: 팀 코드(`AbyssDiver.cpp`)는 메시를 충돌 구 중심에서 60cm 아래, 1.55배로 둡니다. 충돌 구(반지름 36cm)가 바닥에 닿으면 바닥은 모델 원점 위 약 24cm(모델 단위 0.155m)입니다 → `build_diver_anims_v4.py`의 `FLOOR_Z = 0.16`. 배치를 바꾸면 이 값을 바꾸고 다시 실행하세요.
+  - **방향 전환 적용 (팀 코드 `AAbyssDiver::Tick`)**: 지금은 입력 방향으로 `SetActorRotation(Move.Rotation())` 해서 **순간적으로 휙 돌아** 전환 동작이 끼어들 틈이 없습니다. 아래처럼 바꾸면 됩니다(개념 코드):
+    ```cpp
+    // 헤더: TObjectPtr<UAnimSequence> TurnLClip, TurnRClip; float TurnClipEnds=0;
+    // 생성자: TurnLClip=LoadObject<UAnimSequence>(nullptr,*(ClipPath+TEXT("TurnL"))); TurnRClip=... ("TurnR")
+    if (!Move.IsNearlyZero()) {
+        const FRotator Target = Move.Rotation();
+        const float Delta = FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Target.Yaw);   // +: 오른쪽(시계 방향)
+        SetActorRotation(FMath::RInterpConstantTo(GetActorRotation(), Target, Dt, 420.f));      // 초당 420도로 천천히 회전
+        const float Now = GetWorld()->GetTimeSeconds();
+        if (!bSprinting && FMath::Abs(Delta) > 45.f && Now >= TurnClipEnds) {                   // 크게 꺾을 때만
+            UAnimSequence* Turn = Delta > 0 ? TurnRClip : TurnLClip;
+            if (Turn) { DiverMesh->PlayAnimation(Turn,false); CurrentClip=Turn; TurnClipEnds = Now + Turn->GetPlayLength(); }
+        }
+    }
+    // 아래 기존 Clip 선택(Idle/Swim/Sprint)은 Now >= TurnClipEnds 일 때만 실행해서 전환 동작을 끝까지 보여 줍니다.
+    // 이동 중 방향 전환: 제자리 TurnL/R 대신 헤엄 동작을 바꿔 끼움(박자가 같아 이어짐)
+    //   SwimTurnL/R, SwimFastTurnL/R 를 TurnLClip 처럼 LoadObject 해 두고,
+    //   const bool bTurning = FMath::Abs(Delta) > 20.f;
+    //   UAnimSequence* Clip = Move.IsNearlyZero() ? IdleClip
+    //       : bSprinting ? (bTurning ? (Delta > 0 ? SprintTurnRClip : SprintTurnLClip) : SprintClip)
+    //       :              (bTurning ? (Delta > 0 ? SwimTurnRClip  : SwimTurnLClip)  : SwimClip);
+    //   바꿀 때 재생 위치 유지: float T = DiverMesh->GetPosition(); DiverMesh->PlayAnimation(Clip,true); DiverMesh->SetPosition(T,false);
+    // 제자리 TurnL/R(20f)은 멈춰 있다가 방향만 바꿀 때만 쓰세요.
+    ```
+    Mesh가 Yaw -90°로 붙어 있어도 `Delta`는 액터 기준이라 그대로 맞습니다. 좌우가 반대로 보이면 TurnL/TurnR만 바꾸세요.
+- **몬스터가 언리얼에서 안 움직일 때 (2026-11-28 진단)**: 크라켄만 움직이고 기간투라·뱀장어·등각류·보빗 웜은 위치만 이동한다는 보고. 확인 결과 ① 이 저장소 FBX 6개는 모두 뼈가 실제로 움직이는 동작 데이터가 있고 구조가 크라켄과 같음, ② 팀 프로젝트로 가져온 동작 에셋에도 데이터가 들어 있음(40~680KB), ③ 팀 코드(`AbyssHunters.cpp`)는 모든 몬스터를 같은 방식으로 처리 → **원인은 언리얼 안의 설정**일 가능성이 큼. 언리얼에서 확인할 순서:
+  1. 동작 에셋(예: `SK_Gigantura_Anim_Armature_GT_Swim`)을 열어 미리보기에서 움직이는지. 안 움직이거나 뼈대 경고면 → 동작이 다른 Skeleton에 연결됨. FBX를 다시 가져오며 Skeleton을 해당 몬스터의 `SK_*_Skeleton`으로 지정.
+  2. 맵의 몬스터 액터 → Skeletal Mesh 컴포넌트 → Animation Mode = Use Animation Asset, **Anim to Play** = 헤엄/걷기 동작, Looping·Playing 체크. **비어 있으면 팀 코드가 동작 연결을 건너뜀**(`BindCreatureAnimation`의 `if (!Movement) return;`) → 위치만 움직임. 크라켄 액터와 비교.
+  3. 같은 곳의 Visibility Based Anim Tick Option = **Always Tick Pose and Refresh Bones**(다이버와 같게).
+  4. Output Log에서 `Skeleton`, `incompatible` 경고 확인.
+  5. 크라켄 메시에 했던 레이 트레이싱 스키닝 설정을 다른 몬스터 메시에도 똑같이 적용(팀 발표의 "레이 트레이싱 시 스키닝이 풀림" 트러블슈팅).
 - **게임에서 다이버 색이 안 나올 때 (2026-11-23)**: 원인은 ① 예전 FBX가 텍스처를 **경로로만** 가리켜서(팀원 PC 절대경로 / 옆의 `Textures\`) FBX만 가져오면 텍스처가 안 붙음, ② 다이버 초기 버전(텍스처 없음) 때 생긴 `M_Diver` 재질이 프로젝트에 남아 있으면 언리얼이 **같은 이름 재질을 재사용**해서 다시 가져와도 색이 안 붙음. 해결: 이제 `SK_Diver.fbx`에 **4096 텍스처 4장이 들어 있습니다**(약 30MB). 언리얼에서 ⑴ 콘텐츠 브라우저의 기존 `M_Diver`(와 `T_Diver_*`)를 지우거나 이름을 바꾸고, ⑵ `SK_Diver.fbx`를 다시 임포트(Material Import Method = **Create New Materials**, **Import Textures 켜기**). 그래도 회색이면 `M_Diver`를 열어 `T_Diver_BaseColor` → Base Color, `T_Diver_Normal`(Normal Map, Flip Green) → Normal, `T_Diver_Roughness`(sRGB 끄기) → Roughness, `T_Diver_Emissive` → Emissive Color를 직접 연결하세요.
 - **동작 속도 바꾸기**
   - 언리얼(권장, 다시 내보낼 필요 없음): 애니메이션 시퀀스 에셋을 열고 Asset Details → **Rate Scale**(1.0 기본, 1.2 = 20% 빠르게, 0.8 = 느리게). BlendSpace는 샘플마다 Rate Scale, AnimBP의 Sequence Player 노드는 **Play Rate** 핀(예: `현재 속도 ÷ 자연 속도`를 연결하면 이동 속도에 자동으로 맞음), Montage는 `Play Montage`의 **Play Rate**.

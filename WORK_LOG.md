@@ -95,6 +95,9 @@ UnderwaterHideSeek_Assets/
 
 ## 4. 남은 일 / 알려진 문제
 
+- [x] 다이버 v4 (2026-11-28): `DV_SwimIdle` 수평 떠 있기(서 있는 것처럼 보이던 문제), `DV_TurnL/R`·`DV_SwimTurnL/R`·`DV_SwimFastTurnL/R` 신규, `DV_Pickup` 바닥까지 손이 닿게(땅속에서 끌어올리는 듯 보이던 문제). `build_diver_anims_v4.py` / `dev/run_diver_anims.py`. 학교 PC의 수영 v4와는 나중에 합쳐야 함.
+- [ ] 팀 언리얼: 몬스터 동작 미재생(크라켄만 동작) — 체크리스트 전달, 결과 대기. 방향 전환 코드 적용 요청.
+
 - [ ] **다이버 수영 동작 수정 (사용자 지시, 2026-11-23, 1순위)**: 팀 게임 빌드에서 수영 움직임이 부자연스러움. `DV_Swim` / `DV_SwimFast` / `DV_SwimIdle` 수정. 자세한 방법은 README.md "다음 작업 우선순위" 0번.
 
 - [x] 잠수함 Mk3 "만타" 삭제 (2026-11-18, 사용자 결정: 흰색 Mk2 `SM_Sub2`로 진행). FBX 18개·.blend 21개·`build_sub3.py`/`sub3_kit.py`는 `Source/_backup_2026-11-18_mk3_removed/`로 옮김, 작업 씬에서도 제거.

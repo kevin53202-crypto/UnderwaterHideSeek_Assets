@@ -128,6 +128,7 @@ mk.py  →  weather_bake.py  →  build_<소품>.py  →  export_all()
   - **새 바다 생물 3종**: 보빗 웜 `SK_BobbitWorm`(매복형), 거대 바다거미 `SK_SeaSpider`, 거대 악마불가사리 `SK_GiantStarfish` — 물고기가 아닌 몸 구조, 각자 동작 5개(README_UNREAL 4-B "새 바다 생물"). 유령해파리·관해파리·흡혈오징어·갯가재는 사용자 요청으로 삭제.
 
 **남은 일**
+- **팀 게임 모션 문제 (2026-11-28)**: ① 몬스터 중 크라켄만 움직이는 문제 → FBX·에셋·코드는 정상, 언리얼 설정 확인 필요(README_UNREAL "몬스터가 언리얼에서 안 움직일 때" 체크리스트를 팀원에게 전달). ② 다이버 v4(수평 떠 있기, 제자리·헤엄 중·빠른 헤엄 중 방향 전환, 바닥 줍기) 반영 완료 → 팀 프로젝트에 `SK_Diver.fbx` 다시 임포트 + 방향 전환 코드 수정 필요(README_UNREAL 다이버 v4).
 - **AI 3D 생성 다이버(선택)**: Meshy/Tripo API 키를 넣으면 진행(WORK_LOG 4장). 공용 무료 체험 크레딧은 소진됨.
 - **다이버 동작 모션캡처 리타게팅 (사용자 결정, 2026-11-23)**: Mixamo에서 받은 FBX(`Source/_mocap/`, Without Skin, 24fps)를 다이버 뼈대로 옮겨 15개 동작 교체 예정. 받을 동작 목록은 WORK_LOG 4장.
 - **다이버 수영 v4 게임 확인**: 팀 빌드에 `SK_Diver.fbx`를 다시 임포트해 확인 후 피드백 반영(README_UNREAL의 속도·BlendSpace 설정 참고).
