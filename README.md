@@ -128,6 +128,9 @@ mk.py  →  weather_bake.py  →  build_<소품>.py  →  export_all()
   - **새 바다 생물 3종**: 보빗 웜 `SK_BobbitWorm`(매복형), 거대 바다거미 `SK_SeaSpider`, 거대 악마불가사리 `SK_GiantStarfish` — 물고기가 아닌 몸 구조, 각자 동작 5개(README_UNREAL 4-B "새 바다 생물"). 유령해파리·관해파리·흡혈오징어·갯가재는 사용자 요청으로 삭제.
 
 **남은 일**
+- **2026-11-30 크라켄 v6**: 스킨 가중치를 부드럽게 바꾸고 동작 5개 재제작 + 6개 추가(총 11개). 팀에 전달: **메시와 동작 모두 다시 임포트**, `KR_Attack`이 31 → 56프레임(25f에 가장 강하게 감음), 새 동작은 코드에서 불러야 재생됨. 자세한 내용은 README_UNREAL "크라켄 v6".
+- **사용자 결정 대기**: 떠 있기를 `DV_SwimIdle`(6초, 집)과 `DV_SwimIdle_Long`(16초, 학교) 중 선택.
+- **2026-11-30 병합 완료**: 학교 작업 + 집 작업(README_UNREAL "병합본 v5"). 남은 선택: 다이버 모델 v3 적용(텍스처 다시 굽기), 다이버 B FBX에 새 동작 넣기. 언리얼 재임포트·확인은 아직.
 - **팀 게임 모션 문제 (2026-11-28)**: ① 몬스터 중 크라켄만 움직이는 문제 → FBX·에셋·코드는 정상, 언리얼 설정 확인 필요(README_UNREAL "몬스터가 언리얼에서 안 움직일 때" 체크리스트를 팀원에게 전달). ② 다이버 v4(수평 떠 있기, 제자리·헤엄 중·빠른 헤엄 중 방향 전환, 바닥 줍기) 반영 완료 → 팀 프로젝트에 `SK_Diver.fbx` 다시 임포트 + 방향 전환 코드 수정 필요(README_UNREAL 다이버 v4).
 - **AI 3D 생성 다이버(선택)**: Meshy/Tripo API 키를 넣으면 진행(WORK_LOG 4장). 공용 무료 체험 크레딧은 소진됨.
 - **다이버 동작 모션캡처 리타게팅 (사용자 결정, 2026-11-23)**: Mixamo에서 받은 FBX(`Source/_mocap/`, Without Skin, 24fps)를 다이버 뼈대로 옮겨 15개 동작 교체 예정. 받을 동작 목록은 WORK_LOG 4장.
@@ -158,6 +161,8 @@ mk.py  →  weather_bake.py  →  build_<소품>.py  →  export_all()
 | `open_view.py` | Blender 화면을 특정 모델만 보이게 열기(로컬 뷰, 뼈 숨김, Material Preview; `/`로 전체 보기). `-- ALL`이면 모든 모델 | `blender Source/DiveGear_Scene.blend --python Source/_tools/dev/open_view.py -- SeaCave 18 -14 12 0 0.5 1.5` |
 | `run_monster.py` | 괴물 하나를 스크립트로 다시 만들고 수색·피격 동작 추가 → 4096 텍스처 굽기 → `SK_*.fbx` → 씬 **사본** 저장(미리보기 렌더도 가능) | `blender -b --factory-startup Source/DiveGear_Scene.blend --python Source/_tools/dev/run_monster.py -- . C:/temp build_eel_v3.py DeepSeaEel_Rig SK_DeepSeaEel_Body DeepSeaEel --export C:/temp/scene_new.blend` |
 | `anim_picker.py` | 3D 화면 오른쪽 사이드바(N)에 **"Anim" 탭** 추가: Model 목록에서 모델을 고르면 화면이 그 모델로 이동하고, 동작 버튼을 누르면 반복 재생(메뉴 없이 동작 확인) | `blender Source/DiveGear_Scene.blend --python Source/_tools/dev/anim_picker.py --python Source/_tools/dev/open_view.py -- Diver_Rig 2.6 -2.8 1.6 0 -0.2 0.9` |
+| `merge_school_work.py` | 다이버 동작 v5 + 괴물 동작 v5를 만들고 FBX 내보내기, 씬 **사본** 저장. **주의: 크라켄을 v5로 되돌리므로** 실행했다면 이어서 `run_kraken_motion.py`도 실행 | `blender -b --factory-startup Source/DiveGear_Scene.blend --python Source/_tools/dev/merge_school_work.py -- Source/_merge.blend` |
+| `run_kraken_motion.py` | 크라켄 v6 피부·동작 11개, 씬 **사본** 저장 | `blender -b --factory-startup Source/DiveGear_Scene.blend --python Source/_tools/dev/run_kraken_motion.py -- Source/_k.blend --export` |
 | `fix_texture_paths.py` | 찾을 수 없는 텍스처(다른 PC 절대경로 등)를 `Textures/`의 같은 이름 파일로 다시 연결(분홍색 해결). **씬을 교체한 뒤 꼭 실행** | `blender -b --factory-startup Source/DiveGear_Scene.blend --python Source/_tools/dev/fix_texture_paths.py` |
 
 `shots.json` 예: `[{"name": "cave_34", "roots": ["SeaCave"], "cam": [18, -14, 12], "look": [0, 0.5, 1.5], "lens": 22}]` (좌표는 모델 기준점 기준, m)

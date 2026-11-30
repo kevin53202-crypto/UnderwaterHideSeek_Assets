@@ -2,8 +2,8 @@
 #   blender -b --factory-startup Source/DiveGear_Scene.blend --python Source/_tools/dev/add_creatures_to_scene.py -- PhantomJelly BobbitWorm ...
 # Re-runnable: an existing <Prefix>_Rig / SK_<Prefix>_Body in the scene is replaced.  Saves in place.
 import bpy, os, sys
-PLACE = {"MantisShrimp": (-14.0, -20.0, 0.0), "BobbitWorm": (-8.0, -20.0, 0.0), "SeaSpider": (-2.0, -20.0, 0.0),
-         "VampireSquid": (4.0, -20.0, 2.0), "GiantStarfish": (10.0, -20.0, 0.0)}
+PLACE = {"MantisShrimp": (-14.0, -20.0, 0.0), "BobbitWorm": (-10.0, -27.0, 0.0), "SeaSpider": (-4.0, -27.0, 0.0),
+         "VampireSquid": (4.0, -20.0, 2.0), "GiantStarfish": (2.0, -27.0, 0.0)}
 names = sys.argv[sys.argv.index("--") + 1:]
 src_dir = os.path.dirname(bpy.data.filepath)
 for pf in names:

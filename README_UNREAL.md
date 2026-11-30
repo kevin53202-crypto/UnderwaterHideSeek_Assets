@@ -4,7 +4,7 @@
 > 팀원과 팀원이 쓰는 AI가 함께 읽는 것을 전제로 작성했습니다.
 > AI 에이전트는 [7. AI 에이전트용 에셋 데이터](#7-ai-에이전트용-에셋-데이터)의 JSON을 기준 데이터로 사용하세요.
 
-- 마지막 업데이트: 2026-11-28 (다이버 v4: 수평 떠 있기·방향 전환 TurnL/R·헤엄 중 방향 전환 SwimTurn/SwimFastTurn·바닥 줍기, 몬스터 동작 언리얼 진단) · 이전: 2026-11-20 (괴물 3종 크라켄 수준 업그레이드: 뱀장어 v3·기간투라 v4·등각류 v4 · 거대 등각류 갈색 재도색 · 괴물 4종 수색·피격 애니메이션 추가 · 다이버 애니메이션 v3: 9개 수정 + 도망·피격·사망·숨기 6개 추가 · 거대 등각류 v3 재제작(실물 충실) · 맵 소품: 테트라포드 단독·방파제·해저 동굴·난파선·고래 뼈대·브라인 호수 신규 — 썩은 고래 사체는 뼈대로 교체, 흰색 Mk2 전용 선실 3종 + 사물함 문·전원 레버. Mk3 "만타"는 삭제 — 파일은 `Source/_backup_2026-11-18_mk3_removed/`)
+- 마지막 업데이트: 2026-11-30 (학교·집 작업 병합: 다이버 동작 v5, 괴물 동작 v5 FBX, 새 생물 3종·다이버 B 작업 씬 추가) · 이전: 2026-11-28 (다이버 v4: 수평 떠 있기·방향 전환 TurnL/R·헤엄 중 방향 전환 SwimTurn/SwimFastTurn·바닥 줍기, 몬스터 동작 언리얼 진단) · 이전: 2026-11-20 (괴물 3종 크라켄 수준 업그레이드: 뱀장어 v3·기간투라 v4·등각류 v4 · 거대 등각류 갈색 재도색 · 괴물 4종 수색·피격 애니메이션 추가 · 다이버 애니메이션 v3: 9개 수정 + 도망·피격·사망·숨기 6개 추가 · 거대 등각류 v3 재제작(실물 충실) · 맵 소품: 테트라포드 단독·방파제·해저 동굴·난파선·고래 뼈대·브라인 호수 신규 — 썩은 고래 사체는 뼈대로 교체, 흰색 Mk2 전용 선실 3종 + 사물함 문·전원 레버. Mk3 "만타"는 삭제 — 파일은 `Source/_backup_2026-11-18_mk3_removed/`)
 - 이전: 2026-11-16 (안팎 모두 새 설계한 잠수함 Mk3 "만타" 3종 + 전용 선실·부품, 새 디자인 잠수함 Mk2 3종, 기존 잠수함 전체 녹슨 버전, 돔 유리 조각 6개 수집 방식, 추가 부품·맵 소품 6종, 잠수함 망가진/수리된 버전, 수리 부품 4종·수리 지점 총 8곳, 선실 디테일, 다이버 애니메이션 v2)
 - 이전: 2026-11-09 (뱀장어 v2, 기간투라 v3 괴물화 버전으로 새로 제작. 뼈대·애니메이션은 그대로)
 - 제작 도구: Blender 5.2.3 LTS (Claude + Blender MCP로 제작)
@@ -311,7 +311,7 @@ FBX에는 기본 색, 금속성, 거칠기만 들어갑니다. 아래 효과는 
 | `SK_DiverB` **다이버 B (새 디자인, 2026-11-23)** | 키 192cm(헬멧 손잡이 포함), 팔 폭 174cm | 23 (`SK_Diver`와 같은 뼈대) | 47,428 | `SK_Diver`와 같은 17개 동작(뼈 이름이 같아 **같은 Skeleton을 공유**해도 됨) | **상업용 헬멧 잠수부**: 노란 유리섬유 헬멧(크롬 앞 유리창 테두리·볼트, 측면 창 2개, 오른쪽 호흡기, 조명 2개, 손잡이, 금속 목 링), 남회색 드라이슈트 + 형광 노란 패널, 회색 비상 탱크 + 하네스, 3가닥 생명줄 다발(오른쪽 엉덩이 D-링까지, 등 뒤로 짧게 끊김 — 긴 줄은 언리얼 Cable Component로), 납 웨이트 벨트, 5손가락 장갑, 오리발. 재질 1개(`M_DiverB`) + 4096 텍스처 4장(**FBX에 내장**). 스크립트 `build_diver_b.py`, 실행 `dev/run_diver_b.py -- --bake`. |
 | `SK_Gigantura` 기간투라 (v4) | 길이 385cm, 높이 108cm(등 가시 포함) | 15 | 98,470 | **v5 (2026-11-23)**: `GT_Swim`(41f, 반복), `GT_Idle`(97f, 반복), `GT_Bite`(30f), `GT_Search`(97f, 반복), `GT_Hit`(30f) | 루트 본 `gt_root`가 몸 중심. 재질 1개(`M_Gigantura`) + 4096 텍스처 4장. |
 | `SK_DeepSeaEel` 심해 뱀장어 (v3) | 길이 490cm(꼬리 미끼 포함), 폭 41cm, 높이 51cm | 19 | 95,308 | **v5 (2026-11-23)**: `EEL_Swim`(41f, 반복), `EEL_Idle`(97f, 반복), `EEL_Bite`(36f), `EEL_Search`(97f, 반복), `EEL_Hit`(30f) | 루트 본 `eel_root`가 머리 뒤. 등뼈 `eel_spine_01`~`_16`(v2는 12개). 재질 1개(`M_DeepSeaEel`) + 4096 텍스처 4장. |
-| `SK_Kraken` 크라켄 | 전체 길이 약 600cm(외투막 230cm + 다리 약 300cm, 촉수 400cm), 폭 360cm | 69 | 130,171 | **v5 (2026-11-23)**: `KR_Idle`(97f, 반복), `KR_Swim`(49f, 반복), `KR_Attack`(31f), `KR_Search`(97f, 반복), `KR_Hit`(31f) | 루트 본 `kr_root`가 머리와 외투막 경계. **다리 쪽이 앞(-Y)**. 다리 8개 × 뼈 6개, 촉수 2개 × 뼈 8개(`kr_arm1_1`…, `kr_tentL_1`…). 재질 1개(`M_Kraken`) + 4096 텍스처 4장. 삼각형이 많으니 LOD 필수. |
+| `SK_Kraken` 크라켄 | 전체 길이 약 600cm(외투막 230cm + 다리 약 300cm, 촉수 400cm), 폭 360cm | 69 | 130,171 | **v6 (2026-11-30), 11개**: 반복 `KR_Idle`(145f) `KR_Swim`(49f) `KR_SwimFast`(33f, 추격) `KR_Search`(145f) `KR_Grab`(73f, 잡고 조이기) / 한 번 `KR_Attack`(56f) `KR_Hit`(56f) `KR_Alert`(56f) `KR_TurnL`·`KR_TurnR`(56f) `KR_Death`(96f, 마지막 자세 유지) | 루트 본 `kr_root`가 머리와 외투막 경계. **다리 쪽이 앞(-Y)**. 다리 8개 × 뼈 6개, 촉수 2개 × 뼈 8개(`kr_arm1_1`…, `kr_tentL_1`…). 재질 1개(`M_Kraken`) + 4096 텍스처 4장. 삼각형이 많으니 LOD 필수. |
 | `SK_GiantIsopod` 거대 등각류 (v4) | 몸길이 300cm(꼬리 가시 포함 320cm), 폭 189cm(다리 포함, 몸통 125cm), 높이 54cm | 69 | 68,718 | **v5 (2026-11-23)**: `IS_Idle`(97f, 반복), `IS_Walk`(37f, 반복, 제자리), `IS_Attack`(31f), `IS_Search`(97f, 반복), `IS_Hit`(31f) | **바닥을 기어다니는 타입**. 루트 본 `is_root`가 발바닥 높이(z=0) 몸 중앙. 다리 7쌍 × 뼈 3개(`is_legL1_1`…), 더듬이 2 × 5, 턱다리 2 × 2(`is_clawL_1`…), 꼬리다리 `is_uroL/R`. 재질 1개(`M_GiantIsopod`) + 4096 텍스처 4장. |
 
 ### 새 바다 생물 (2026-11-23) — 물고기가 아닌 몸 구조
@@ -362,6 +362,10 @@ FBX에는 기본 색, 금속성, 거칠기만 들어갑니다. 아래 효과는 
   - **기간투라 v4** (`build_gigantura_v4.py` = v3 모양 + 바뀐 부분): 피부를 크라켄 색감으로(거의 검정 → 붉은 기 도는 보랏빛, 색소 반점, 붉은 핏줄) — 두개골·가시·눈이 드러남. `GT_Idle`/`GT_Swim`/`GT_Bite` 다시 만듦(가슴지느러미 번갈아 젓기, 턱 호흡, 물기는 등을 젖히고 입을 벌린 뒤 약 75cm 덮치고 머리를 흔듦).
   - **거대 등각류 v4** (`build_isopod_v4.py` = v3 + 표면 디테일): 판 뒷모서리의 불규칙한 돌기 줄, 꼬리판 알갱이, 따개비 무리 4곳, 발톱 흉터 2곳(옅은 테두리 + 짙은 적갈색 속), 짙은 갈색 반점. **갈색만** 사용.
   - 다시 굽기: `Source/_tools/dev/run_monster.py`(빌드 → 수색·피격 추가 → 4096 굽기 → FBX → 씬 사본 저장). 공용 굽기 함수는 `monsters_v2_pipeline.py`의 `bake_monster()`. 이전 파일은 `Source/_backup_2026-11-20_monsters_v3/`.
+- **크라켄 v6 (2026-11-30)** — `build_kraken_motion_v6.py`, 실행 `dev/run_kraken_motion.py`. 뼈대·메시·UV는 그대로, **스킨 가중치와 동작만** 변경(언리얼에서 메시도 다시 임포트해야 부드러운 피부가 적용됨).
+  - 피부: 다리를 따라 뼈 3개에 B-스플라인으로 분배(뼈 하나에만 붙은 다리 정점 65% → 14%, 정점당 최대 4개). 동작: 뼈마다 스프링으로 끝이 늦게 따라옴.
+  - 한 번 재생 동작은 `KR_Idle` 1프레임 자세에서 시작하고 끝남(`KR_Attack`은 앞으로 100cm 간 채, `KR_Death`는 쓰러진 채 끝남). `KR_Attack`은 10f에 가장 벌어지고 **25f에 가장 강하게 감음**(기존 16f에서 변경). `KR_TurnL/R`은 제자리 동작이라 실제 회전은 게임 코드가 합니다.
+  - 기존 5개 이름은 그대로라 팀 코드 수정 없이 교체됩니다. 새 6개는 코드에서 불러야 재생됩니다.
 - **괴물 수색·피격 애니메이션 (2026-11-20 추가)**: 4종 모두 `<접두사>_Search`(97f 반복)와 `<접두사>_Hit`(31f)를 넣었습니다. 기간투라·뱀장어·크라켄은 `Source/_tools/build_monster_anims_extra.py`(실행: `mk.py` → `rig.py` → 이 파일 → `export_skeletal`), 등각류는 `build_isopod_v3.py` 안에 있습니다.
   - `*_Search`: 술래가 다이버를 찾을 때(AI 상태 "수색"). 기간투라·뱀장어는 제자리에서 머리를 좌우로 휘저으며 입을 벌렸다 닫음(냄새 맡기), 크라켄은 다리를 하나씩 뻗어 더듬고 긴 촉수 2개로 앞을 휘저음, 등각류는 앞몸을 들고 더듬이를 크게 휘두르며 앞다리로 바닥을 더듬음.
   - `*_Hit`: 손전등·공격에 맞았을 때(경직). 3f가 충격 프레임, 약 30~40cm 뒤로 밀렸다가 제자리로 돌아옴(루트 이동이 0으로 끝나므로 루트 모션 없이 써도 됨). 기간투라·뱀장어는 몸을 C자로 휘며 입을 딱 벌렸다 닫음, 크라켄은 다리를 모두 안으로 오므리고 외투막을 움츠림, 등각류는 앞몸을 숙이고 다리를 접으며 더듬이를 뒤로 젖힘.
@@ -428,15 +432,19 @@ FBX에 텍스처 경로가 들어 있어 임포트할 때 자동으로 연결될
   - **위치 맞추기 (v3)**: 수리·설치 손 위치는 캐릭터 원점(발바닥 중앙, -Y가 앞) 기준으로 **패널 면이 약 48~50cm 앞**, 렌치 볼트 높이 약 122cm, 왼손 잡는 곳 약 (X +24, 높이 134cm), 부품 끼우는 슬롯 높이 약 124cm입니다. `SOCKET_Repair_*` 앞 약 50cm에 오도록 **Motion Warping**으로 맞추고, 수리 지점마다 높이 차이는 캐릭터 높이(Z) 이동이나 **Two Bone IK**로 보정하세요.
   - **줍기 위치 (v3)**: 부품(손목 기준)이 원점에서 앞 약 84cm, 높이 약 64cm에 있을 때 손이 정확히 닿습니다(머리 쪽으로 기울어짐). 다르면 Motion Warping으로 캐릭터를 옮기세요. → **v4(2026-11-28)부터는 부품이 앞 약 70cm, 바닥(모델 원점 위 약 16cm)에 놓여 있을 때 손이 닿습니다.**
 
-- **⚠️ 이 저장소의 `SK_Diver.fbx` = 집 PC 버전 (2026-11-28, 애니메이션 v3 + v4 수정)**: 위 표의 수영 v4/v4.2·`DV_Idle_Vertical`·`DV_Idle_Stand`·텍스처 포함 FBX는 **학교 PC 작업**이며 아직 이 저장소에 올라오지 않았습니다(README.md "남은 일" 참고). 지금 저장소의 FBX에 들어 있는 동작은 v3의 15개 + 아래 v4 변경·추가분(총 21개)입니다. 학교 작업을 받으면 두 버전을 합쳐야 합니다(수영 3종은 학교 v4, `DV_SwimIdle`·`DV_Pickup`·`DV_TurnL/R`은 아래 기준으로 비교 후 결정).
+- **`SK_Diver.fbx` = 병합본 v5 (2026-11-30, 동작 24개)**: 학교 작업과 집 작업을 합쳤습니다(`Source/_tools/dev/merge_school_work.py`).
+  - 학교 v4: `DV_Swim`(49f), `DV_SwimFast`(21f), `DV_Idle_Vertical`, `DV_Idle_Stand`. 학교의 16초 떠 있기는 `DV_SwimIdle_Long`(385f)으로 보관.
+  - 집 11-28: `DV_SwimIdle`(144f), `DV_Pickup`, `DV_TurnL/R`.
+  - 새로 계산: `DV_SwimTurnL/R`(**49f**), `DV_SwimFastTurnL/R`(**21f**) — 학교 수영 v4와 같은 박자(아래 표의 56f·28f를 대체).
+  - **모델은 v2(삼각형 33,280) 그대로**이고 텍스처는 FBX에 들어 있지 않습니다. 다이버 모델 v3(`build_diver_v3.py`)는 아직 적용하지 않았습니다. `SK_DiverB.fbx`의 동작은 11-23 그대로 17개(뼈대가 같아 언리얼에서 `SK_Diver` 동작을 공유하면 됨).
   - **v4 (2026-11-28, `Source/_tools/build_diver_anims_v4.py`, 실행 `dev/run_diver_anims.py`)** — 팀 게임 피드백 3가지 반영:
 
 | 애니메이션 | 길이 | 바뀐 점 | 게임 쪽 |
 |---|---|---|---|
 | `DV_SwimIdle` (v4) | 144f 반복 (6초) | v3는 몸이 약 50°만 숙여져 탑뷰 카메라에서 **서 있는 것처럼** 보였음 → `DV_Swim`과 같은 **수평 자세**(골반 84°)에서 개구리 트림(무릎 굽혀 오리발 뒤·위), 가슴 아래 손 젓기, 호흡 부력, 좌우 둘러보기, 한쪽 오리발 보정 | 지금 코드(`IdleClip = DV_SwimIdle`) 그대로 다시 임포트만 하면 적용 |
 | `DV_TurnL` / `DV_TurnR` (신규) | 20f (반복 아님) | 방향 전환: 고개가 먼저 돌고 → 몸통이 그쪽으로 휘고 → 바깥쪽 오리발이 한 번 휘저음 → 수평 자세로 복귀 | **코드 수정 필요** (아래 "방향 전환 적용") |
-| `DV_SwimTurnL` / `DV_SwimTurnR` (신규) | 56f 반복 (`DV_Swim`과 같은 박자) | **헤엄치면서 방향 전환**: 개구리차기를 계속하며 고개가 먼저 돌고, 몸통이 그쪽으로 휘고 선회하듯 기울어짐, 바깥쪽 다리를 더 넓게 참 | 이동 중 크게 꺾을 때 `Swim` 대신 재생. 박자가 같아 **같은 프레임 위치에서 바꿔도 튀지 않음** |
-| `DV_SwimFastTurnL` / `DV_SwimFastTurnR` (신규) | 28f 반복 (`DV_SwimFast`와 같은 박자) | **빠르게 헤엄치며 방향 전환**: 플러터킥을 계속하며 몸이 휘고 기울어짐, 바깥쪽 다리를 약 30% 크게 참 | 스프린트 중 크게 꺾을 때 `SwimFast` 대신 재생 |
+| `DV_SwimTurnL` / `DV_SwimTurnR` (신규) | **49f** 반복 (`DV_Swim`과 같은 박자) | **헤엄치면서 방향 전환**: 개구리차기를 계속하며 고개가 먼저 돌고, 몸통이 그쪽으로 휘고 선회하듯 기울어짐, 바깥쪽 다리를 더 넓게 참 | 이동 중 크게 꺾을 때 `Swim` 대신 재생. 박자가 같아 **같은 프레임 위치에서 바꿔도 튀지 않음** |
+| `DV_SwimFastTurnL` / `DV_SwimFastTurnR` (신규) | **21f** 반복 (`DV_SwimFast`와 같은 박자) | **빠르게 헤엄치며 방향 전환**: 플러터킥을 계속하며 몸이 휘고 기울어짐, 바깥쪽 다리를 약 30% 크게 참 | 스프린트 중 크게 꺾을 때 `SwimFast` 대신 재생 |
 | `DV_Pickup` (v4) | 72f, `GrabItem` 34f | v3는 몸이 거의 거꾸로 서며 손이 물속 중간(발 원점 위 59cm)에서 멈춰 **땅속에서 끌어올리는 것처럼** 보였음 → 시선 → 바닥 쪽으로 한 번 차며 몸을 낮춤(머리 쪽은 약 35°만 숙임) → 손이 **바닥 높이**까지 뻗어 잡기 → 가슴 앞 확인 → 주머니 → 수평 복귀. 측정: 몸 최저점 21.7cm, 손 24.6cm (게임 바닥 = 모델 원점 위 약 16cm) | 현재 팀 코드는 줍기 동작을 **재생하지 않음**. 쓰려면 부품 회수(E) 때 `PlayAnimation(PickupClip,false)` |
 
   - **바닥 높이 기준**: 팀 코드(`AbyssDiver.cpp`)는 메시를 충돌 구 중심에서 60cm 아래, 1.55배로 둡니다. 충돌 구(반지름 36cm)가 바닥에 닿으면 바닥은 모델 원점 위 약 24cm(모델 단위 0.155m)입니다 → `build_diver_anims_v4.py`의 `FLOOR_Z = 0.16`. 배치를 바꾸면 이 값을 바꾸고 다시 실행하세요.
@@ -1015,9 +1023,17 @@ AI 에이전트를 위한 기준 데이터입니다. 단위는 cm, 축은 Blende
      "material": "M_Kraken", "textures": ["Textures/T_Kraken_BaseColor.png","Textures/T_Kraken_Normal.png (OpenGL, flip green in UE)","Textures/T_Kraken_Roughness.png","Textures/T_Kraken_Emissive.png"],
      "root_bone": "kr_root (head/mantle joint)", "bone_groups": {"head": "kr_head", "mantle": ["kr_mantle_01","kr_mantle_02","kr_mantle_03"],
        "arms": "kr_arm1..8_1..6", "tentacles": "kr_tentL_1..8, kr_tentR_1..8"},
-     "animations": [{"name": "KR_Idle", "frames": 97, "loop": true}, {"name": "KR_Swim", "frames": 49, "loop": true, "version": "v5 2026-11-23", "style": "squid arms-first cruise + mantle jet", "natural_speed_cm_s": 120},
-                    {"name": "KR_Attack", "frames": 31, "loop": false, "root_motion_cm": 100, "grab_frame": 16},
-                    {"name": "KR_Search", "frames": 97, "loop": true}, {"name": "KR_Hit", "frames": 31, "loop": false, "impact_frame": 3}],
+     "animations": [{"name": "KR_Idle", "frames": 145, "loop": true},
+                    {"name": "KR_Swim", "frames": 49, "loop": true},
+                    {"name": "KR_SwimFast", "frames": 33, "loop": true},
+                    {"name": "KR_Search", "frames": 145, "loop": true},
+                    {"name": "KR_Grab", "frames": 73, "loop": true},
+                    {"name": "KR_Attack", "frames": 56, "loop": false, "root_motion_cm": 100, "grab_frame": 25},
+                    {"name": "KR_Hit", "frames": 56, "loop": false},
+                    {"name": "KR_Alert", "frames": 56, "loop": false},
+                    {"name": "KR_TurnL", "frames": 56, "loop": false},
+                    {"name": "KR_TurnR", "frames": 56, "loop": false},
+                    {"name": "KR_Death", "frames": 96, "loop": false, "hold_last_frame": true}],
      "slots": ["M_Kraken"], "notes": ["needs LOD", "glowing eyes via emissive texture"], "movement": "Flying / FloatingPawnMovement"},
     {"file": "SK_GiantIsopod.fbx", "type": "skeletal", "role": "enemy", "length_cm": 320, "width_cm": 189, "height_cm": 54, "facing": "Blender -Y", "bones": 69, "tris": 68718, "version": "v4 (2026-11-20)",
      "material": "M_GiantIsopod", "textures": ["Textures/T_GiantIsopod_BaseColor.png","Textures/T_GiantIsopod_Normal.png (OpenGL, flip green in UE)","Textures/T_GiantIsopod_Roughness.png","Textures/T_GiantIsopod_Emissive.png"],

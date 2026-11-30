@@ -95,6 +95,10 @@ UnderwaterHideSeek_Assets/
 
 ## 4. 남은 일 / 알려진 문제
 
+- [x] 크라켄 v6 (2026-11-30): 피부 가중치 부드럽게, 동작 5개 재제작 + 6개 추가(SwimFast·Grab·Alert·TurnL/R·Death). 백업 `Source/_backup_2026-11-30_kraken_v5/`. 언리얼 확인 전.
+
+- [x] 학교·집 작업 병합 (2026-11-30): `dev/merge_school_work.py`, `build_diver_anims_v5.py`. 백업 `Source/_backup_2026-11-30_before_merge/`. 괴물 v5 FBX 3종 재내보내기, 새 생물 3종·다이버 B 씬 추가.
+
 - [x] 다이버 v4 (2026-11-28): `DV_SwimIdle` 수평 떠 있기(서 있는 것처럼 보이던 문제), `DV_TurnL/R`·`DV_SwimTurnL/R`·`DV_SwimFastTurnL/R` 신규, `DV_Pickup` 바닥까지 손이 닿게(땅속에서 끌어올리는 듯 보이던 문제). `build_diver_anims_v4.py` / `dev/run_diver_anims.py`. 학교 PC의 수영 v4와는 나중에 합쳐야 함.
 - [ ] 팀 언리얼: 몬스터 동작 미재생(크라켄만 동작) — 체크리스트 전달, 결과 대기. 방향 전환 코드 적용 요청.
 
