@@ -100,6 +100,7 @@ UnderwaterHideSeek_Assets/
 - [x] 학교·집 작업 병합 (2026-11-30): `dev/merge_school_work.py`, `build_diver_anims_v5.py`. 백업 `Source/_backup_2026-11-30_before_merge/`. 괴물 v5 FBX 3종 재내보내기, 새 생물 3종·다이버 B 씬 추가.
 
 - [x] 다이버 v4 (2026-11-28): `DV_SwimIdle` 수평 떠 있기(서 있는 것처럼 보이던 문제), `DV_TurnL/R`·`DV_SwimTurnL/R`·`DV_SwimFastTurnL/R` 신규, `DV_Pickup` 바닥까지 손이 닿게(땅속에서 끌어올리는 듯 보이던 문제). `build_diver_anims_v4.py` / `dev/run_diver_anims.py`. 학교 PC의 수영 v4와는 나중에 합쳐야 함.
+- [x] 다이버 오리발 각도 수정 (2026-11-30): `DV_SwimIdle`·`DV_Pickup`·`DV_TurnL/R`에서 오리발이 수직으로 서 있던 문제. `build_diver_anims_v4.py` HFROG 발목 60 → -10 (오리발 평균 60~71° → -11~+1°). 나머지 20개 동작은 그대로. 언리얼 확인 전, `SK_Diver.fbx` 다시 임포트 필요.
 - [ ] 팀 언리얼: 몬스터 동작 미재생(크라켄만 동작) — 체크리스트 전달, 결과 대기. 방향 전환 코드 적용 요청.
 
 - [ ] **다이버 수영 동작 수정 (사용자 지시, 2026-11-23, 1순위)**: 팀 게임 빌드에서 수영 움직임이 부자연스러움. `DV_Swim` / `DV_SwimFast` / `DV_SwimIdle` 수정. 자세한 방법은 README.md "다음 작업 우선순위" 0번.

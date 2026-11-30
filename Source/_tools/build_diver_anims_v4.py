@@ -17,7 +17,7 @@ HSWIM = {"pelvis": [("X", 84)], "spine_01": [("X", -3)], "spine_02": [("X", -4)]
          "neck_01": [("X", -30)], "head": [("X", -38)]}
 HARMS = sym({"clavicle_l": [("Z", -4)], "upperarm_l": [("Z", -48), ("Y", 70)], "lowerarm_l": [("Z", -100)],
              "hand_l": [("Y", 8), ("T", -28)]})                   # forearms folded under the chest
-HFROG = sym({"thigh_l": [("X", 4), ("Y", -12)], "calf_l": [("X", 92)], "foot_l": [("X", 60)]})   # knees bent, fins up-back, flat
+HFROG = sym({"thigh_l": [("X", 4), ("Y", -12)], "calf_l": [("X", 92)], "foot_l": [("X", -10)]})   # knees bent, fins level behind the knees (11-30: was 60 = fins pointing straight up)
 HOVER_H = merge(HSWIM, HARMS, HFROG)
 
 # ---------------------------------------------------------------- DV_SwimIdle v4 (144f loop, 6 s)
